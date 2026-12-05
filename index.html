@@ -91,7 +91,9 @@
 
     main {
       flex: 1;
-      display: grid;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       align-items: center;
       padding: 48px 0;
     }
@@ -369,7 +371,7 @@
 
     .tool-section {
       width: min(1120px, calc(100% - 40px));
-      margin-top: 20px;
+      margin: 0 auto;
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 14px;
@@ -630,14 +632,26 @@
     footer .container {
       height: 72px;
       display: flex;
+      flex-direction: row;
       align-items: center;
       justify-content: center;
+      gap: 10px;
     }
 
     footer p {
       margin: 0;
       color: var(--muted);
       font-size: 14px;
+    }
+
+    footer .entertainment-warning {
+      padding: 4px 10px;
+      border: 1px solid rgba(255, 128, 102, 0.35);
+      border-radius: 999px;
+      color: #a33d2c;
+      background: rgba(255, 128, 102, 0.12);
+      font-size: 13px;
+      font-weight: 800;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -793,6 +807,7 @@
   <footer>
     <div class="container">
       <p>&copy; 2026 LuckyTools</p>
+      <p class="entertainment-warning">仅供娱乐</p>
     </div>
   </footer>
 
