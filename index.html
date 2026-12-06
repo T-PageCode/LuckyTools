@@ -254,7 +254,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-top: 12px;
+      margin: 12px auto 0;
       overflow: hidden;
       transform-origin: top;
     }
@@ -287,26 +287,38 @@
       box-shadow:
         0 16px 40px rgba(23, 32, 51, 0.07),
         inset 0 1px rgba(255, 255, 255, 0.72);
-      padding: 22px;
+      padding: 10px 22px;
+    }
+
+    .luck-details > .panel:first-child {
+      display: flex;
+      flex-direction: column;
     }
 
     .panel h3 {
-      margin: 0 0 16px;
+      margin: 0 0 8px;
       font-size: 16px;
     }
 
     .fortune-grid {
+      flex: 1;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      align-items: stretch;
       gap: 10px;
     }
 
     .fortune-item {
       min-width: 0;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       border: 1px solid rgba(23, 32, 51, 0.08);
       border-radius: 10px;
       background: #fff;
-      padding: 14px 10px;
+      padding: 18px 10px;
       text-align: center;
       transition: transform 180ms ease, box-shadow 180ms ease;
     }
@@ -322,27 +334,59 @@
 
     .fortune-icon {
       display: block;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       color: var(--blue);
-      font-size: 18px;
+      font-size: 22px;
     }
 
     .fortune-name {
       display: block;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 14px;
+      text-align: center;
     }
 
     .fortune-value {
       display: block;
-      margin-top: 4px;
-      font-size: 15px;
+      margin-top: 5px;
+      font-size: 20px;
       font-weight: 800;
+      text-align: center;
     }
 
     .history-list {
+      max-height: 180px;
       display: grid;
-      gap: 10px;
+      gap: 6px;
+      overflow-y: auto;
+      padding-right: 6px;
+      overscroll-behavior: contain;
+    }
+
+    .history-list:focus-visible {
+      outline: 2px solid rgba(91, 102, 239, 0.45);
+      outline-offset: 2px;
+    }
+
+    .history-list::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .history-list::-webkit-scrollbar-track {
+      border-radius: 999px;
+      background: rgba(23, 32, 51, 0.05);
+    }
+
+    .history-list::-webkit-scrollbar-thumb {
+      border: 2px solid transparent;
+      border-radius: 999px;
+      background: rgba(91, 102, 239, 0.38);
+      background-clip: padding-box;
+    }
+
+    .history-list::-webkit-scrollbar-thumb:hover {
+      background: rgba(91, 102, 239, 0.62);
+      background-clip: padding-box;
     }
 
     .history-header {
@@ -350,7 +394,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 8px;
     }
 
     .history-header h3 {
@@ -407,7 +451,7 @@
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--line);
-      padding-bottom: 10px;
+      padding-bottom: 6px;
     }
 
     .history-item:last-child {
@@ -437,7 +481,7 @@
     }
 
     .tool-section.is-luck {
-      width: min(1120px, calc(100% - 40px));
+      width: min(840px, calc(100% - 40px));
     }
 
     .tool-section:not(.is-luck) {
@@ -854,7 +898,7 @@
             <h3>最近记录</h3>
             <button class="clear-history" id="clearHistory" type="button">删除历史记录</button>
           </div>
-          <div class="history-list" id="historyList">
+          <div class="history-list" id="historyList" role="region" aria-label="最近运气记录" tabindex="0">
             <p class="history-empty">完成一次测算后，记录会显示在这里。</p>
           </div>
         </section>
@@ -877,6 +921,7 @@
     const moodValue = document.getElementById("moodValue");
     const clearHistoryButton = document.getElementById("clearHistory");
     const HISTORY_STORAGE_KEY = "LuckyTools.history";
+    const HISTORY_LIMIT = 20;
     let history = [];
 
     function loadHistory() {
@@ -886,7 +931,7 @@
 
         history = savedHistory
           .filter((item) => item && Number.isFinite(item.score) && typeof item.time === "string")
-          .slice(0, 4);
+          .slice(0, HISTORY_LIMIT);
 
         if (history.length > 0) {
           const latest = history[0];
@@ -1107,7 +1152,7 @@
             minute: "2-digit"
           })
         });
-        history = history.slice(0, 4);
+        history = history.slice(0, HISTORY_LIMIT);
         saveHistory();
         renderHistory();
 
