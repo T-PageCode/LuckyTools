@@ -497,6 +497,7 @@
 
     .tool-header h3 {
       margin: 0;
+      color: #172033;
       font-size: 16px;
     }
 
@@ -543,16 +544,16 @@
     .tool-menu-item:nth-child(5) { animation-delay: 460ms; }
 
     .tool-menu-item:hover {
-      border-color: rgba(91, 102, 239, 0.28);
+      border-color: rgba(91, 102, 239, 0.35);
       color: var(--ink);
       transform: translateX(2px);
     }
 
     .tool-menu-item.active {
-      border-color: #202940;
+      border-color: #315efb;
       color: #fff;
-      background: #202940;
-      box-shadow: 0 8px 20px rgba(23, 32, 51, 0.12);
+      background: #315efb;
+      box-shadow: 0 8px 20px rgba(49, 94, 251, 0.22);
     }
 
     .tool-menu-item:active {
@@ -576,8 +577,8 @@
       border-radius: 12px;
       color: #fff;
       background:
-        radial-gradient(circle at 78% 20%, rgba(223, 248, 95, 0.12), transparent 24%),
-        linear-gradient(145deg, #202940 0%, #141a2b 100%);
+        radial-gradient(circle at 78% 20%, rgba(91, 126, 255, 0.28), transparent 24%),
+        linear-gradient(145deg, #173b8a 0%, #101d4b 100%);
       text-align: center;
     }
 
@@ -587,7 +588,7 @@
 
     .tool-name {
       margin: 0;
-      color: #cbd2df;
+      color: #d7ddff;
       font-size: 13px;
       font-weight: 700;
     }
@@ -597,7 +598,7 @@
       max-width: 620px;
       display: grid;
       place-items: center;
-      color: var(--lime);
+      color: #c8d0ff;
       font-size: 42px;
       font-weight: 800;
       line-height: 1.35;
@@ -610,10 +611,10 @@
     .generate-tool {
       min-width: 132px;
       min-height: 42px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 9px;
-      color: #172033;
-      background: var(--lime);
+      color: #fff;
+      background: linear-gradient(135deg, #5b66ef 0%, #315efb 100%);
       font: 800 14px "Microsoft YaHei", "PingFang SC", sans-serif;
       cursor: pointer;
       transition: 180ms ease;
@@ -621,7 +622,8 @@
 
     .generate-tool:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(223, 248, 95, 0.16);
+      background: linear-gradient(135deg, #707af7 0%, #416bff 100%);
+      box-shadow: 0 10px 24px rgba(91, 102, 239, 0.32);
     }
 
     .generate-tool:active {
@@ -629,7 +631,7 @@
     }
 
     .generate-tool:focus-visible {
-      outline: 3px solid rgba(223, 248, 95, 0.28);
+      outline: 3px solid rgba(91, 102, 239, 0.38);
       outline-offset: 4px;
     }
 
@@ -1156,7 +1158,7 @@
         saveHistory();
         renderHistory();
 
-        return `${score} 分<br><span style="font-size:16px;font-weight:700;color:#cbd2df">${getLuckLabel(score)}</span>`;
+        return `${score} 分<br><span style="font-size:16px;font-weight:700;color:#d7ddff">${getLuckLabel(score)}</span>`;
       }
       if (tool === "number") {
         const previous = Number(toolResult.textContent);
